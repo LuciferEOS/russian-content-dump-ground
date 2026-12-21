@@ -7,7 +7,7 @@ device-frequency-prototype-name-mailing-units = Почтовый блок
 device-frequency-prototype-name-pdas = КПК
 device-frequency-prototype-name-fax = Факс
 device-frequency-prototype-name-basic-device = Базовые устройства
-device-frequency-prototype-name-cyborg-control = Управление киборгами
+device-frequency-prototype-name-cyborg-control = Управление боргами
 device-frequency-prototype-name-robotics-console = Консоль управления робототехникой
 # prefixes for randomly generated device addresses
 device-address-prefix-vent = Вент-
@@ -42,3 +42,13 @@ device-net-id-wireless = Беспроводные
 device-net-id-apc = ЛКП
 device-net-id-atmos-devices = Атмос-устройства
 device-net-id-reserved = Резерв
+
+device-address-prefix-turret = ТРЛ-
+
+device-frequency-prototype-name-mothership = Материнский шаттл
+
+device-frequency-prototype-name-turret = Охранная турель
+
+device-frequency-prototype-name-turret-control = Управление охранной турелью
+
+device-frequency-prototype-name-xenoborg = Ксеноборг

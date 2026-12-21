@@ -1,0 +1,71 @@
+marking-HydrakinEyesDefault = Гидракин - глаза (стандартные)
+marking-HydrakinEyesHex = Гидракин - глаза (шестигранные)
+marking-HydrakinEyesOmega = Гидракин - глаза (омега)
+marking-HydrakinEyesQuad = Гидракин - глаза (четверные)
+marking-HydrakinEyesRing = Гидракин - глаза (кольцевые)
+marking-HydrakinEyesSaint = Гидракин - глаза (невинные)
+
+marking-HydrakinTailDefault = Гидракин - хвост
+marking-HydrakinTailNub = Гидракин - хвост (культя)
+marking-HydrakinTailFeathers = Гидракин - хвост (перьевой)
+marking-HydrakinTailSpiny = Гидракин - хвост (шипастый)
+marking-HydrakinTailFins = Гидракин - хвост (плавниковый)
+
+marking-HydrakinEarsDefault = Гидракин - уши (стандартные)
+marking-HydrakinEarsOld = Гидракин - уши (тонкие)
+marking-HydrakinEarsFin = Гидракин - уши (плавниковые)
+marking-HydrakinEarsFrilled = Гидракин - уши (воротникообразные)
+
+marking-HydrakinProtoChest = Гидракин - грудь (киберкин)
+
+marking-HydrakinProtoLeftArm = Гидракин - левая рука (киберкин)
+marking-HydrakinProtoRightArm = Гидракин - правая рука (киберкин)
+
+marking-HydrakinProtoLeftLeg = Гидракин - левая нога (киберкин)
+marking-HydrakinProtoRightLeg = Гидракин - правая нога (киберкин)
+
+marking-HydrakinProtoVisor = Гидракин - визор
+marking-HydrakinProtoFace1 = Гидракин - тело (кольцевой дисплей)
+marking-HydrakinProtoFace2 = Гидракин - тело (серьёзный дисплей)
+marking-HydrakinProtoFace3 = Гидракин - тело (дьявольский дисплей)
+marking-HydrakinProtoFace4 = Гидракин - тело (грустный дисплей)
+marking-HydrakinProtoFace5 = Гидракин - тело (расслабленный дисплей)
+
+marking-HydrakinEnforcerHead = Гидракин - голова (энфорсера)
+marking-HydrakinEnforcerChest = Гидракин - тело (энфорсера)
+marking-HydrakinEnforcerLeftArm = Гидракин - левая рука (энфорсера)
+marking-HydrakinEnforcerRightArm = Гидракин - правая рука (энфорсера)
+marking-HydrakinEnforcerLeftLeg = Гидракин - левая нога (энфорсера)
+marking-HydrakinEnforcerRightLeg = Гидракин - правая нога (энфорсера)
+
+marking-HydrakinHydraFaceMask = Гидракин - тело (лицевая пластина Гидры)
+marking-HydrakinHydraSeerMarking = Гидракин - голова (метка провидца Гидры)
+marking-HydrakinHydraMantleMaw = Гидракин - тело (мантийная пасть)
+marking-HydrakinHydraUnderbelly = Гидракин - живот (Гидры)
+marking-HydrakinHydraLeftArm = Гидракин - левая рука (Гидры)
+marking-HydrakinHydraRightArm = Гидракин - правая рука (Гидры)
+marking-HydrakinHydraLeftLeg = Гидракин - левая нога (Гидры)
+marking-HydrakinHydraRightLeg = Гидракин - правая нога (Гидры)
+marking-HydrakinHydraTailFeathers = Гидракин - хвост (Гидры)
+marking-HydrakinHydraSeerEars = Гидракин - уши (провидца)
+
+marking-HydrakinMysticHead = Гидракин - голова (мистика)
+marking-HydrakinMysticChest = Гидракин - тело (мистика)
+marking-HydrakinMysticLeftArm = Гидракин - левая рука (мистика)
+marking-HydrakinMysticRightArm = Гидракин - правая рука (мистика)
+marking-HydrakinMysticLeftLeg = Гидракин - левая нога (мистика)
+marking-HydrakinMysticRightLeg = Гидракин - правая нога (мистика)
+
+marking-HydrakinRebelHead = Гидракин - голова (мятежника)
+marking-HydrakinRebelChest = Гидракин - тело (мятежника)
+marking-HydrakinRebelLeftArm = Гидракин - левая рука (мятежника)
+marking-HydrakinRebelRightArm = Гидракин - правая рука (мятежника)
+marking-HydrakinRebelLeftLeg = Гидракин - левая нога (мятежника)
+marking-HydrakinRebelRightLeg = Гидракин - правая нога (мятежника)
+
+marking-HydrakinTribalHead = Гидракин - голова (племенная)
+marking-HydrakinTribalChest = Гидракин - тело (племенной)
+marking-HydrakinTribalLeftArm = Гидракин - левая рука (племенная)
+marking-HydrakinTribalRightArm = Гидракин - правая рука (племенная)
+marking-HydrakinTribalLeftLeg = Гидракин - левая нога (племенная)
+marking-HydrakinTribalRightLeg = Гидракин - правая нога (племенная)

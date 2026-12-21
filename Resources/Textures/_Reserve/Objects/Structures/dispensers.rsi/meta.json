@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-4.0",
+  "copyright": "Made by Ceterai on GitHub for Reserve Station.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "alcohol"
+    },
+    {
+      "name": "alcohol-off"
+    },
+    {
+      "name": "drinks"
+    },
+    {
+      "name": "drinks-off"
+    },
+    {
+      "name": "sauce"
+    },
+    {
+      "name": "sauce-off"
+    },
+    {
+      "name": "soda"
+    },
+    {
+      "name": "soda-off"
+    },
+    {
+      "name": "panel"
+    }
+  ]
+}

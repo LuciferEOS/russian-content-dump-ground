@@ -1,12 +1,4 @@
-// SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2024 Fishbait <Fishbait@git.ml>
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 fishbait <gnesse@gmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Goobstation.Shared.Blob.Components;
@@ -15,14 +7,16 @@ using Content.Shared.Popups;
 using Content.Shared.Radio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
+using Robust.Shared.Network; // Reserve edit: Network input validation
 using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Shared.Blob;
 
-public abstract class SharedBlobMobSystem : EntitySystem
+public abstract partial class SharedBlobMobSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private INetManager _net = default!; // Reserve edit: Network input validation
+    // [Dependency] private SharedAudioSystem _audioSystem = default!; // Reserve edit: Fix warnings
     private EntityQuery<BlobTileComponent> _tileQuery;
     private EntityQuery<BlobMobComponent> _mobQuery;
 
@@ -35,7 +29,7 @@ public abstract class SharedBlobMobSystem : EntitySystem
         _tileQuery = GetEntityQuery<BlobTileComponent>();
         _mobQuery = GetEntityQuery<BlobMobComponent>();
 
-        SubscribeLocalEvent<BlobSpeakComponent,GetDefaultRadioChannelEvent>(OnGetDefaultRadioChannel);
+        // SubscribeLocalEvent<BlobSpeakComponent, GetDefaultRadioChannelEvent>(OnGetDefaultRadioChannel);
     }
 
     private void OnGetDefaultRadioChannel(Entity<BlobSpeakComponent> ent, ref GetDefaultRadioChannelEvent args)
@@ -43,13 +37,14 @@ public abstract class SharedBlobMobSystem : EntitySystem
         //args.Channel = ent.Comp.Channel;
     }
 
-
-    [ValidatePrototypeId<EntityPrototype>]
-    private const string HealEffect = "EffectHealPlusTripleYellow";
+    private static readonly EntProtoId HealEffect = "EffectHealPlusTripleYellow";
 
     private void OnPulse(BlobMobGetPulseEvent ev)
     {
-        if(!TryGetEntity(ev.BlobEntity, out var blobEntity))
+        if (_net.IsServer) // Reserve edit: Network input validation
+            return;
+
+        if (!TryGetEntity(ev.BlobEntity, out var blobEntity))
             return;
 
         SpawnAttachedTo(HealEffect, new EntityCoordinates(blobEntity.Value, Vector2.Zero));

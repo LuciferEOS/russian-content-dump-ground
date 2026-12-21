@@ -1,8 +1,4 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -18,6 +14,7 @@ using Content.Shared.Mobs.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
+using Robust.Shared.Utility; // Reserve edit: cmdlink protection
 using System.Linq;
 using System.Text;
 
@@ -30,9 +27,9 @@ public sealed partial class TelepathicChatSystem : EntitySystem
 {
     [Dependency] private readonly IAdminManager _adminManager = default!;
     [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    // [Dependency] private readonly IRobustRandom _random = default!; // Reserve edit: Fix warnings
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
+    // [Dependency] private readonly ChatSystem _chatSystem = default!; // Reserve edit: Fix warnings
 
     public override void Initialize()
     {
@@ -71,11 +68,13 @@ public sealed partial class TelepathicChatSystem : EntitySystem
         string messageWrap;
         string adminMessageWrap;
 
+        var escapedMessage = FormattedMessage.EscapeText(message); // Reserve edit: cmdlink protection
+
         messageWrap = Loc.GetString("chat-manager-send-telepathic-chat-wrap-message",
-            ("telepathicChannelName", Loc.GetString("chat-manager-telepathic-channel-name")), ("message", message));
+            ("telepathicChannelName", Loc.GetString("chat-manager-telepathic-channel-name")), ("message", escapedMessage)); // Reserve edit: cmdlink protection
 
         adminMessageWrap = Loc.GetString("chat-manager-send-telepathic-chat-wrap-message-admin",
-            ("source", source), ("message", message));
+            ("source", FormattedMessage.EscapeText(Name(source))), ("message", escapedMessage)); // Reserve edit: cmdlink protection
 
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Telepathic chat from {ToPrettyString(source):Player}: {message}");
 

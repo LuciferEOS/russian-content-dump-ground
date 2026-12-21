@@ -1,8 +1,3 @@
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Jake Huxell <JakeHuxell@pm.me>
-// SPDX-FileCopyrightText: 2024 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
 using Content.Shared.Shuttles.Components;
@@ -36,6 +31,12 @@ public abstract partial class SharedShuttleSystem
     public string? GetIFFLabel(EntityUid gridUid, bool self = false, IFFComponent? component = null)
     {
         var entName = MetaData(gridUid).EntityName;
+
+        // Reserve edit start: Ghost warp menu
+        // The engine names unnamed grids "grid", mostly pieces split off wrecks.
+        if (entName == "grid")
+            entName = Loc.GetString("shuttle-console-unnamed-grid");
+        // Reserve edit end
 
         if (self)
         {

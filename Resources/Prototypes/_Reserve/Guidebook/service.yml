@@ -1,62 +1,85 @@
-# SPDX-FileCopyrightText: 2023 AjexRose <112997230+AjexRose@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Hebi <spiritbreakz@gmail.com>
-# SPDX-FileCopyrightText: 2023 Kevin Zheng <kevinz5000@gmail.com>
-# SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Moony <moony@hellomouse.net>
-# SPDX-FileCopyrightText: 2023 Nails+Tape <124523848+Nails-n-Tape@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 OttoMaticode <124523848+OttoMaticode@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Sir Winters <7543955+Owai-Seek@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 end <72604018+laok233@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 faint <46868845+ficcialfaint@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 liltenhead <104418166+liltenhead@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 moonheart08 <moonheart08@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 AJCM <AJCM@tutanota.com>
-# SPDX-FileCopyrightText: 2024 Tayrtahn <tayrtahn@gmail.com>
-# SPDX-FileCopyrightText: 2024 UBlueberry <161545003+UBlueberry@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 exincore <me@exin.xyz>
-# SPDX-FileCopyrightText: 2024 f0x-n3rd <150924715+f0x-n3rd@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Svarshik <96281939+lexaSvarshik@users.noreply.github.com>
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Service
+
 - type: guideEntry
-  id: ServiceReserve
-  name: guide-entry-service
-  text: "/ServerInfo/_Reserve/Guidebook/Service/Service.xml"
+  id: Entertainment
+  name: guide-entry-entertainment
+  text: "/ServerInfo/_Reserve/Guidebook/Service/Entertainment.xml"
   filterEnabled: True
+
+- type: guideEntry
+  id: MassMedia
+  name: guide-entry-mass-media
+  text: "/ServerInfo/_Reserve/Guidebook/Service/MassMedia.xml"
+
+- type: guideEntry
+  id: FitnessAndSports
+  name: guide-entry-fitness-and-sports
+  text: "/ServerInfo/_Reserve/Guidebook/Service/FitnessAndSports.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: Zookeeping
+  name: guide-entry-zookeeping
+  text: "/ServerInfo/_Reserve/Guidebook/Service/Zookeeping.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: Games
+  name: guide-entry-games
+  text: "/ServerInfo/_Reserve/Guidebook/Service/Games.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: Passenger
+  name: guide-entry-passenger
+  text: "/ServerInfo/_Reserve/Guidebook/Service/Passenger.xml"
+
+# Medical
+
+- type: guideEntry
+  id: Psychologist
+  name: guide-entry-psychologist
+  text: "/ServerInfo/_Reserve/Guidebook/Medical/Psychologist.xml"
   children:
-  - BartenderReserve
-  - BotanyReserve
-  - ChaplainReserve
-  - ChefReserve
-  - JanitorialReserve
+  - Mood
 
 - type: guideEntry
-  id: BartenderReserve
-  name: guide-entry-bartender
-  text: "/ServerInfo/_Reserve/Guidebook/Service/Bartender.xml"
-  filterEnabled: True
+  id: Mood
+  name: guide-entry-mood
+  text: "/ServerInfo/_Reserve/Guidebook/Medical/Mood.xml"
+
+# Science
 
 - type: guideEntry
-  id: BotanyReserve
-  name: guide-entry-botany
-  text: "/ServerInfo/_Reserve/Guidebook/Service/Botany.xml"
+  id: StationAI
+  name: guide-entry-station-ai
+  text: "/ServerInfo/_Reserve/Guidebook/Science/StationAI.xml"
 
 - type: guideEntry
-  id: ChefReserve
-  name: guide-entry-chef
-  text: "/ServerInfo/_Reserve/Guidebook/Service/Chef.xml"
+  id: Modsuits
+  name: guide-entry-modsuits
+  text: "/ServerInfo/_Reserve/Guidebook/Science/Modsuits.xml"
 
 - type: guideEntry
-  id: JanitorialReserve
-  name: guide-entry-janitorial
-  text: "/ServerInfo/_Reserve/Guidebook/Service/Janitorial.xml"
+  id: Cybernetics
+  name: guide-entry-cybernetics
+  text: "/ServerInfo/_Reserve/Guidebook/Science/Cybernetics.xml"
 
-#Goob
 - type: guideEntry
-  id: ChaplainReserve
-  name: guide-entry-chaplain
-  text: "/ServerInfo/_Reserve/Guidebook/Service/Chaplain.xml"
+  id: Bots
+  name: guide-entry-bots
+  text: "/ServerInfo/_Reserve/Guidebook/Science/Bots.xml"
+
+- type: guideEntry
+  id: Mechs
+  name: guide-entry-mechs
+  text: "/ServerInfo/_Reserve/Guidebook/Science/Mechs.xml"
+
+- type: guideEntry
+  id: IPCRepair
+  name: guide-entry-ipc-repair
+  text: "/ServerInfo/_Reserve/Guidebook/Science/IPCRepair.xml"

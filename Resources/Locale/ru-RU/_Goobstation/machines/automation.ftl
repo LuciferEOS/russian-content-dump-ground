@@ -4,7 +4,7 @@ signal-port-name-input-machine = Сигнальный порт: Входной �
 signal-port-description-input-machine = Слот для автоматизации машины, из которого можно брать предметы, вместо того чтобы брать их с пола.
 signal-port-name-output-machine = Сигнальный порт: Выходной порт
 signal-port-description-output-machine = Слот автоматизации машины, в который можно вставлять предметы, вместо того чтобы класть их на пол.
-signal-port-name-item-moved = Сигнальный порт: Перемещенный предмет
+signal-port-name-item-moved = Сигнальный порт: Перемещённый предмет
 signal-port-description-item-moved = Сигнальный порт, который получает импульс после перемещения предмета этим манипулятором.
 signal-port-name-automation-slot-filter = Сигнальный порт: Слот фильтра
 signal-port-description-automation-slot-filter = Слот для фильтра автоматической машины.
@@ -30,7 +30,7 @@ signal-port-description-flush = Сигнальный порт для перек�
 signal-port-name-eject = Выброс
 signal-port-description-eject = Сигнальный порт для выброса содержимого утилизационного блока.
 signal-port-name-ready = Готовность
-signal-port-description-ready = Сигнальный порт, на который подается импульс после того, как утилизатор полностью нагнетает давление.
+signal-port-description-ready = Сигнальный порт, на который подаётся импульс после того, как утилизатор полностью нагнетает давление.
 
 # Storage Bin
 
@@ -55,7 +55,7 @@ signal-port-description-machine-start = Сигнальный порт для о�
 signal-port-name-machine-autostart = Автозапуск
 signal-port-description-machine-autostart = Сигнальный порт для управления запуском после завершения работы автоматически.
 signal-port-name-machine-started = Запущено
-signal-port-description-machine-started = Сигнальный порт, на который подается импульс после запуска машины.
+signal-port-description-machine-started = Сигнальный порт, на который подаётся импульс после запуска машины.
 signal-port-name-machine-completed = Завершено
 signal-port-description-machine-completed = Сигнальный порт, который получает импульс после того, как машина завершает свою работу.
 signal-port-name-machine-failed = Не удалось
@@ -79,8 +79,36 @@ signal-port-description-automation-slot-gas-tank = Слот автоматиза
 # Radiation Collector
 
 signal-port-name-rad-empty = Пустой
-signal-port-description-rad-empty = Сигнальный порт устанавливается на HIGH, если баллон отсутствует или давление в нем ниже 33%, LOW - в противном случае.
+signal-port-description-rad-empty = Сигнальный порт устанавливается на HIGH, если баллон отсутствует или давление в нём ниже 33%, LOW - в противном случае.
 signal-port-name-rad-low = Низкий
 signal-port-description-rad-low = Сигнальный порт устанавливается на HIGH, если давление в баке ниже 66 %, LOW - в противном случае.
 signal-port-name-rad-full = Полный
 signal-port-description-rad-full = Сигнальный порт устанавливается на HIGH, если давление в баке выше 66 %, LOW - в противном случае.
+
+signal-port-description-alt-interact = Порт сигнала для переключения режима альтернативного взаимодействия или установки значения HIGH/LOW.
+
+signal-port-description-automation-slot-bottles = Слот автоматизации ХимМастера для таблеток или жидкостей.
+
+signal-port-description-lathe-print = Порт сигнала, который печатает последний установленный рецепт при импульсе.
+
+signal-port-description-plumbing-dispenser = Слот автоматизации трубы для подачи жидкостей в колбу раздатчика или из неё.
+
+signal-port-description-plumbing-input = Слот автоматизации трубы для подачи жидкостей.
+
+signal-port-description-plumbing-output = Слот автоматизации трубы для вывода жидкостей.
+
+signal-port-description-powered = Этот порт активируется с высоким или низким уровнем, в зависимости от питания.
+
+signal-port-name-alt-interact = Альт. взаимодействие
+
+signal-port-name-automation-slot-bottles = Предмет: Хранилище
+
+signal-port-name-lathe-print = Напечатать последний рецепт
+
+signal-port-name-plumbing-dispenser = Труба: Раздатчик
+
+signal-port-name-plumbing-input = Труба: Вход
+
+signal-port-name-plumbing-output = Труба: Выход
+
+signal-port-name-powered = Запитан

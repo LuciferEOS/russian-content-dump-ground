@@ -44,6 +44,7 @@
             MedicalIntern: [ 1, 2 ]
             Paramedic: [ 2, 3 ]
             Psychologist: [ 1, 2 ]
+            Virologist: [ 1, 1 ]
           #security
             Detective: [ 1, 1 ]
             HeadOfSecurity: [ 1, 1 ]
@@ -54,7 +55,6 @@
           #service
             Bartender: [ 2, 3 ]
             Botanist: [ 2, 5 ]
-            Boxer: [ 2, 2 ]
             Chef: [ 3, 4 ]
             Clown: [ 1, 1 ]
             HeadOfPersonnel: [ 1, 1 ]
@@ -63,8 +63,8 @@
             Mime: [ 1, 1 ]
             Musician: [ 2, 2 ]
             Reporter: [ 1, 2 ]
+            RadioHost: [ 1, 1]
             ServiceWorker: [ 1, 2 ]
-            Zookeeper: [ 2, 2 ]
           #science
             Chaplain: [ 1, 1 ]
             ResearchAssistant: [ 1, 2 ]

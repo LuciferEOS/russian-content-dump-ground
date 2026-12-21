@@ -1,7 +1,3 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Factory.Slots;
@@ -12,10 +8,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Shared.Factory;
 
-public sealed class AutomationSystem : EntitySystem
+public sealed partial class AutomationSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
     private EntityQuery<AutomationSlotsComponent> _slotsQuery;
     private EntityQuery<AutomatedComponent> _automatedQuery;
@@ -79,8 +75,13 @@ public sealed class AutomationSystem : EntitySystem
     {
         // force collision events so machines can react to objects getting unanchored
         // should get reset after a tick due to collision wake
-        if (!args.Anchored)
-            _physics.WakeBody(ent);
+        if (args.Anchored || args.Detaching)
+            return;
+
+        if (!ent.Comp.CanCollide && !HasComp<CollisionWakeComponent>(ent))
+            return;
+
+        _physics.WakeBody(ent);
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
@@ -126,10 +127,7 @@ public sealed class AutomationSystem : EntitySystem
         return null;
     }
 
-    public bool IsAutomated(EntityUid uid)
-    {
-        return _automatedQuery.HasComp(uid);
-    }
+    public bool IsAutomated(EntityUid uid) => _automatedQuery.HasComp(uid);
 
     public bool HasSlot(Entity<AutomationSlotsComponent?> ent, string port, bool input)
     {

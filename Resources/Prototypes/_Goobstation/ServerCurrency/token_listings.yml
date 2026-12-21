@@ -1,11 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GMWQ <garethquaile@gmail.com>
-# SPDX-FileCopyrightText: 2025 Gareth Quaile <garethquaile@gmail.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 SX-7 <92227810+SX-7@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-# SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Reserve token fix begin
@@ -49,6 +41,16 @@
   description: gs-balanceui-shop-buy-token-admin-abuse-desc
   price: 1000
   adminNote: gs-balanceui-remark-token-admin-abuse
+
+# Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
+# - type: tokenListing
+#   id: PresentToken
+#   name: gs-balanceui-shop-buy-token-present
+#   label: gs-balanceui-shop-token-present
+#   description: gs-balanceui-shop-buy-token-present-desc
+#   price: 200
+#   adminNote: gs-balanceui-remark-token-present
+# Reserve edit end: Christmas on Reserve
 
 # Reserve token fix begin
 #- type: tokenListing

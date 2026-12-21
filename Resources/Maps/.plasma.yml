@@ -68,9 +68,7 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
-    - type: PhysicsMap
     - type: GridTree
-    - type: MovedGrids
     - type: Broadphase
     - type: OccluderTree
     - type: Parallax
@@ -9829,24 +9827,6 @@ entities:
     - type: Transform
       pos: -131.49832,-18.377594
       parent: 2
-- proto: ActionSleep
-  entities:
-  - uid: 2905
-    components:
-    - type: Transform
-      parent: 2904
-    - type: InstantAction
-      originalIconColor: '#FFFFFFFF'
-      container: 2904
-- proto: ActionToggleLight
-  entities:
-  - uid: 17811
-    components:
-    - type: Transform
-      parent: 17810
-    - type: InstantAction
-      originalIconColor: '#FFFFFFFF'
-      container: 17810
 - proto: AirAlarm
   entities:
   - uid: 346
@@ -24048,7 +24028,7 @@ entities:
     - type: Transform
       pos: -118.34879,31.563398
       parent: 2
-- proto: BaseChemistryEmptyVial
+- proto: ChemistryEmptyVial
   entities:
   - uid: 881
     components:
@@ -67206,9 +67186,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       color: '#EFB34193'
-      text: TEG Control Room
+      text: Пульт ТЭГ  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: TEG Control Room
+      location: Пульт ТЭГ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconAICore
   entities:
   - uid: 25376
@@ -67411,18 +67391,18 @@ entities:
       pos: -93.5,-5.5
       parent: 2
     - type: NavMapBeacon
-      text: 'Plasma Pit #045'
+      text: 'Плазменная яма #045'  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: 'Plasma Pit #045'
+      location: 'Плазменная яма #045'  # Reserve edit: Ghost warp menu
   - uid: 9528
     components:
     - type: Transform
       pos: -111.5,-31.5
       parent: 2
     - type: NavMapBeacon
-      text: Tech Storage
+      text: Технологическое хранилище  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Tech Storage
+      location: Технологическое хранилище  # Reserve edit: Ghost warp menu
   - uid: 12927
     components:
     - type: Transform
@@ -67434,9 +67414,9 @@ entities:
       pos: -89.5,-65.5
       parent: 2
     - type: NavMapBeacon
-      text: 'Plasma Pit #046'
+      text: 'Плазменная яма #046'  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: 'Plasma Pit #046'
+      location: 'Плазменная яма #046'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconEscapePod
   entities:
   - uid: 4563
@@ -67537,18 +67517,18 @@ entities:
       pos: -22.5,-51.5
       parent: 2
     - type: NavMapBeacon
-      text: Virology
+      text: Вирусология  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Virology
+      location: Вирусология  # Reserve edit: Ghost warp menu
   - uid: 8595
     components:
     - type: Transform
       pos: -19.5,-19.5
       parent: 2
     - type: NavMapBeacon
-      text: Psychology
+      text: Психолог  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Psychology
+      location: Психолог  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconMorgue
   entities:
   - uid: 22180
@@ -76523,14 +76503,6 @@ entities:
     - type: Transform
       pos: -46.5,-9.5
       parent: 2
-    - type: HealOnBuckle
-      sleepAction: 2905
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 2905
   - uid: 2953
     components:
     - type: Transform
@@ -81375,20 +81347,6 @@ entities:
     - type: Transform
       pos: -93.54334,-31.573391
       parent: 2
-    - type: HandheldLight
-      toggleActionEntity: 17811
-    - type: ContainerContainer
-      containers:
-        cell_slot: !type:ContainerSlot
-          showEnts: False
-          occludes: True
-          ent: null
-        actions: !type:Container
-          showEnts: False
-          occludes: True
-          ents:
-          - 17811
-    - type: ActionsContainer
 - proto: FleshBlocker
   entities:
   - uid: 23372
@@ -82240,37 +82198,41 @@ entities:
     - type: Transform
       pos: -45.5,-61.5
       parent: 2
-    - type: Drink
-      useSound: !type:SoundPathSpecifier
-        path: /Audio/Items/drink.ogg
+    - type: Edible
+      edible: Drink
       solution: pool
+      destroyOnEmpty: false
+      utensil: Spoon
   - uid: 16868
     components:
     - type: Transform
       pos: -44.5,-61.5
       parent: 2
-    - type: Drink
-      useSound: !type:SoundPathSpecifier
-        path: /Audio/Items/drink.ogg
+    - type: Edible
+      edible: Drink
       solution: pool
+      destroyOnEmpty: false
+      utensil: Spoon
   - uid: 16872
     components:
     - type: Transform
       pos: -46.5,-61.5
       parent: 2
-    - type: Drink
-      useSound: !type:SoundPathSpecifier
-        path: /Audio/Items/drink.ogg
+    - type: Edible
+      edible: Drink
       solution: pool
+      destroyOnEmpty: false
+      utensil: Spoon
   - uid: 16907
     components:
     - type: Transform
       pos: -44.5,-60.5
       parent: 2
-    - type: Drink
-      useSound: !type:SoundPathSpecifier
-        path: /Audio/Items/drink.ogg
+    - type: Edible
+      edible: Drink
       solution: pool
+      destroyOnEmpty: false
+      utensil: Spoon
   - uid: 17621
     components:
     - type: Transform

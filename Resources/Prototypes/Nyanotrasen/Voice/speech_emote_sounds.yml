@@ -1,12 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2024 AstroDogeDX <48888500+AstroDogeDX@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Kira Bridgeton <161087999+Verbalase@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 SX-7 <92227810+SX-7@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 loltart <lo1tartyt@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: emoteSounds
@@ -17,9 +8,9 @@
     Scream:
       collection: FelinidScreams
     Laugh:
-      path: /Audio/Corvax/Voice/Tajaran/laugh.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/laugh.ogg # Reserve new sounds
     Sneeze:
-      path: /Audio/Corvax/Voice/Tajaran/sneeze.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/sneeze.ogg # Reserve new sounds
     Cough:
       collection: MaleCoughs
     Yawn:
@@ -29,9 +20,9 @@
     Honk:
       collection: BikeHorn
     Sigh:
-      path: /Audio/Corvax/Voice/Tajaran/sigh.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/sigh.ogg # Reserve new sounds
     Crying:
-      path: /Audio/Corvax/Voice/Tajaran/cry.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/cry.ogg # Reserve new sounds
     Whistle:
       collection: Whistles
     Weh:
@@ -49,11 +40,19 @@
     CatMeow:
       collection: CatMeows # Goobstation - effect standardization
     Gasp:
-      path: /Audio/Corvax/Voice/Tajaran/gasp.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/gasp.ogg # Reserve new sounds
     DefaultDeathgasp:
       collection: MaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    Belch: # Goob
+      collection: Belch
+    Hew: # Goob
+      collection: Hew
+    Trill: # Goob
+      collection: CatTrills
 
 - type: emoteSounds
   id: FemaleFelinid
@@ -63,9 +62,9 @@
     Scream:
       collection: FelinidScreams
     Laugh:
-      path: /Audio/Corvax/Voice/Tajaran/laugh.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/laugh.ogg # Reserve new sounds
     Sneeze:
-      path: /Audio/Corvax/Voice/Tajaran/sneeze.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/sneeze.ogg # Reserve new sounds
     Cough:
       collection: FemaleCoughs
     Yawn:
@@ -75,9 +74,9 @@
     Honk:
       collection: CluwneHorn
     Sigh:
-      path: /Audio/Corvax/Voice/Tajaran/sigh.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/sigh.ogg # Reserve new sounds
     Crying:
-      path: /Audio/Corvax/Voice/Tajaran/cry.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/cry.ogg # Reserve new sounds
     Whistle:
       collection: Whistles
     Weh:
@@ -95,8 +94,16 @@
     CatMeow:
       collection: CatMeows # Goobstation - effect standardization
     Gasp:
-      path: /Audio/Corvax/Voice/Tajaran/gasp.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/gasp.ogg # Reserve new sounds
     DefaultDeathgasp:
       collection: FemaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    Belch: # Goob
+      collection: Belch
+    Hew: # Goob
+      collection: Hew
+    Trill: # Goob
+      collection: CatTrills

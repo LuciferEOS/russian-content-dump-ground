@@ -1,2 +1,2 @@
-ent-SyndicateSpawner = спавнер случайных предметов синдиката
+ent-SyndicateSpawner = спавнер - случайный предмет Синдиката
     .desc = { ent-MarkerBase.desc }

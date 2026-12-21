@@ -1,5 +1,30 @@
-- type: Tag
-  id: Cable # For mapping editor
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: Tag
-  id: Disposal # For mapping editor
+  id: Cable  # For mapping editor
+
+- type: Tag
+  id: Card  # Folder fix
+
+- type: Tag
+  id: CDCase  # So we can put CD cases in a CD rack  # CD disks fix
+
+- type: Tag
+  id: Disposal  # For mapping editor
+
+- type: Tag
+  id: CondimentBottle  # Chef belt whitelist
+
+- type: Tag
+  id: Towel  # Janitor belt whitelist
+
+- type: Tag
+  id: CassettePlayer  # Janitor belt whitelist
+
+- type: Tag
+  id: VeteranSecurityMantle
+
+- type: Tag
+  id: SecurityBodycam

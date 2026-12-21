@@ -1,7 +1,7 @@
 ent-MailRobustToolsSpam = Робаст Тулбокс - Специальное предложение!
     .desc = Реклама робаст тулбоксов.
-ent-MailNanotrasenSpam = Причины выбрать Nanotrasen!
-    .desc = Реклама Nanotrasen.
+ent-MailNanotrasenSpam = Причины выбрать NanoTrasen!
+    .desc = Реклама NanoTrasen.
 ent-MailSyndicateSpam = Причины выбрать Синдикат!
     .desc = Реклама Синдиката.
 ent-MailAlternativeDimensionSpam = Отправьте подкрепление!
@@ -22,3 +22,5 @@ ent-MailEvilLizardSpam = НЕ ОТКРЫВАЙ ЭТО ПИСЬМО
     .desc = Ты проклят!
 ent-MailParentsNeedMoneySpam = Помоги маме и папе!
     .desc = Родители нуждаются в финансовой поддержке.
+ent-MailSpamLetter = спам-письмо
+    .desc = Даже в космосе не спастись от рекламного мусора.

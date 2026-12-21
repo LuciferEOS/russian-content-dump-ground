@@ -1,0 +1,85 @@
+// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
+// SPDX-FileCopyrightText: 2025 Zekins <zekins3366@gmail.com>
+// SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+using Content.Goobstation.Common.Barks;
+using System.Linq;
+
+namespace Content.Client.Lobby.UI;
+
+public sealed partial class HumanoidProfileEditor
+{
+    private List<BarkPrototype> _barkPrototypes = new();
+
+    private void InitializeBarkVoice()
+    {
+
+        BarkVoiceButton.OnItemSelected += args =>
+        {
+            BarkVoiceButton.SelectId(args.Id);
+            SetBarkVoice(_barkPrototypes[args.Id]);
+            PlayPreviewBark();
+        };
+
+        BarkVoicePlayButton.OnPressed += _ => PlayPreviewBark();
+    }
+
+    private void UpdateBarkVoice()
+    {
+        if (Profile is null)
+            return;
+
+        _barkPrototypes = _prototypeManager
+            .EnumeratePrototypes<BarkPrototype>()
+            .Where(o => o.RoundStart &&
+                        (o.SpeciesWhitelist is null ||
+                         o.SpeciesWhitelist.Contains(Profile.Species)))
+            .OrderBy(GetBarkName) // Reserve edit: Localization
+            .ToList();
+
+        if (_barkPrototypes.Count == 0)
+            return;
+
+        BarkVoiceButton.Clear();
+
+        var selectedBarkId = -1;
+        for (var i = 0; i < _barkPrototypes.Count; i++)
+        {
+            var bark = _barkPrototypes[i];
+            if (bark == Profile.BarkVoice)
+                selectedBarkId = i;
+
+            BarkVoiceButton.AddItem(GetBarkName(bark), i); // Reserve edit: Localization
+        }
+
+        if (selectedBarkId == -1)
+        {
+            selectedBarkId = 0;
+            BarkVoiceButton.SelectId(selectedBarkId);
+            SetBarkVoice(_barkPrototypes[selectedBarkId]);
+        }
+        else
+        {
+            BarkVoiceButton.SelectId(selectedBarkId);
+        }
+    }
+
+    // Reserve edit start: Localization
+    private readonly ILocalizationManager _loc = IoCManager.Resolve<ILocalizationManager>();
+
+    private string GetBarkName(BarkPrototype bark)
+    {
+        return _loc.TryGetString($"bark-voice-{bark.ID}", out var name) ? name : bark.Name;
+    }
+    // Reserve edit end
+
+    private void PlayPreviewBark()
+    {
+        if (Profile is null)
+            return;
+
+        var ev = new PreviewBarkEvent(Profile.BarkVoice);
+        _entManager.EventBus.RaiseEvent(EventSource.Local, ref ev);
+    }
+}

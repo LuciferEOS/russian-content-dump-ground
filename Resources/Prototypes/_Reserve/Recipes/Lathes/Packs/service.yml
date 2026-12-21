@@ -1,5 +1,117 @@
-## Dynamic
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# region Dynamic, Tools
+
 - type: latheRecipePack
   id: PlantAnalyzer
   recipes:
   - PlantAnalyzer
+
+- type: latheRecipe
+  id: BluespaceBucket
+  result: BluespaceBucket
+  completetime: 3
+  materials:
+    Steel: 100
+    Plastic: 500
+    Plasma: 150
+    BSCrystal: 50
+
+- type: latheRecipe
+  id: TrashBagOfHolding
+  result: TrashBagOfHolding
+  completetime: 3
+  materials:
+    Plastic: 100
+    Plasma: 100
+    BSCrystal: 40
+
+- type: latheRecipe
+  id: WateringCan
+  result: WateringCan
+  completetime: 2
+  materials:
+    Steel: 300
+    Plastic: 300
+
+- type: latheRecipe
+  id: BluespaceWateringCanExperimental
+  result: BluespaceWateringCanExperimental
+  completetime: 5
+  materials:
+    Steel: 500
+    Plastic: 500
+    Plasma: 250
+    BSCrystal: 50
+
+- type: latheRecipe
+  id: WateringCanExperimental
+  result: WateringCanExperimental
+  completetime: 4
+  materials:
+    Steel: 500
+    Plastic: 500
+    Plasma: 250
+
+- type: latheRecipe
+  id: DrinkShakerAdvanced
+  result: DrinkShakerAdvanced
+  completetime: 2
+  materials:
+    Steel: 200
+    Plastic: 500
+    Glass: 50
+
+- type: latheRecipe
+  parent: DrinkShakerAdvanced
+  id: DrinkKettleAdvanced
+  result: DrinkKettleAdvanced
+
+- type: latheRecipe
+  id: BluespaceDrinkShakerAdvanced
+  result: BluespaceDrinkShakerAdvanced
+  completetime: 3
+  materials:
+    Steel: 200
+    Plastic: 500
+    Glass: 50
+    Plasma: 50
+    BSCrystal: 50
+
+- type: latheRecipe
+  parent: BluespaceDrinkShakerAdvanced
+  id: BluespaceDrinkKettleAdvanced
+  result: BluespaceDrinkKettleAdvanced
+
+# endregion
+
+# region Static, Music
+
+- type: latheRecipePack
+  id: DiskCasesStatic
+  recipes:
+  - DiskCase
+
+- type: latheRecipe
+  id: DiskCase
+  result: DiskCase
+  completetime: 1
+  materials:
+    Plastic: 200
+
+# endregion
+
+# region Dynamic, Music
+
+- type: latheRecipe
+  id: BluespaceDiskCase
+  result: BluespaceDiskCase
+  completetime: 3
+  materials:
+    Plastic: 400
+    Plasma: 100
+    BSCrystal: 40
+
+# endregion

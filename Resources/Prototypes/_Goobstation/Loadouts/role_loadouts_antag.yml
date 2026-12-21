@@ -1,0 +1,5 @@
+- type: roleLoadout
+  id: AntagTraitor
+  groups:
+  - TraitorUplink
+  - TrinketsSyndicate  # Reserve edit: Antag loadouts

@@ -32,9 +32,13 @@ accent-mobster-words-13 = ты
 accent-mobster-words-replace-13 = ты нна
 accent-mobster-words-14 = нужно
 accent-mobster-words-replace-14 = нада
-accent-mobster-words-15 = идет
+accent-mobster-words-15 = идёт
 accent-mobster-words-replace-15 = шкандыбает
 accent-mobster-words-16 = идёт
 accent-mobster-words-replace-16 = шкандыбает
 accent-mobster-words-17 = тут
 accent-mobster-words-replace-17 = тута
+
+accent-mobster-suffix-boss-4 = , ачо.
+
+accent-mobster-suffix-boss-5 = , чё как'?

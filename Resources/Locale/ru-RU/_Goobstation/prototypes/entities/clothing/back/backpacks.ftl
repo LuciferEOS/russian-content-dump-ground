@@ -1,6 +1,10 @@
-ent-ClothingBackpackCentcomm = рюкзак centcomm
+ent-ClothingBackpackCentcomm = рюкзак ЦентКом
     .desc = Роскошный рюкзак, пахнущий деньгами.
-ent-ClothingBackpackCentcom = рюкзак ЦентКом
-    .desc = Роскошный рюкзак, пахнет деньгами..
-ent-ClothingBackpackBlueshield = рюкзак офицера синего щита
+ent-ClothingBackpackBlueshield = рюкзак офицера Синего Щита
     .desc = Очень прочный рюкзак, пахнет энергетическим пистолетом.
+ent-ClothingBackpackUnremoveable = { ent-ClothingBackpack }
+    .desc = { ent-ClothingBackpack.desc }
+    .suffix = Несъёмный
+ent-ClothingBackpackSantasSack = мешок Санты
+    .desc = Все, что вам нужно для распространения рождественского настроения, содержится внутри!
+    .suffix = Рождество, Несъёмный

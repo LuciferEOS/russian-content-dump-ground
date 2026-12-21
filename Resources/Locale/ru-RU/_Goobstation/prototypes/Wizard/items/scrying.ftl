@@ -1,7 +1,9 @@
-ent-ScryingOrbBase = { "" }
-    .suffix = Маг
-    .desc = { "" }
-ent-PonderingOrbWizard = Сфера для размышлений
+ent-ScryingOrbBase = сфера
+    .desc = Она точно волшебная?
+    .suffix = Волшебник
+ent-PonderingOrbWizard = сфера для размышлений
     .desc = Обдумайте свои планы относительно станции с помощью этого дальнозоркого артефакта.
-ent-ScryingOrbWizard = Сфера для любования
-    .desc = Накаленная сфера с потусторонней энергией, глядя в нее, вы получаете видение, недоступное смертным.
+    .suffix = { ent-ScryingOrbBase.suffix }
+ent-ScryingOrbWizard = сфера для любования
+    .desc = Накалённая сфера с потусторонней энергией, глядя в неё, вы получаете видение, недоступное смертным.
+    .suffix = { ent-ScryingOrbBase.suffix }

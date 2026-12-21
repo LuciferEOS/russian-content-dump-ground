@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
@@ -81,12 +83,12 @@ public sealed class GhostReturnToRoundSystem : EntitySystem
         }
         else
         {
-        // WD EDIT START
-        message = timeLeft.Minutes > 0
-        ? Loc.GetString("ghost-respawn-minutes-left", ("time", timeLeft.Minutes))
-        : Loc.GetString("ghost-respawn-seconds-left", ("time", timeLeft.Seconds));
-        wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
-        // WD EDIT END
+            // WD EDIT START
+            message = timeLeft.Minutes > 0
+            ? Loc.GetString("ghost-respawn-minutes-left", ("time", timeLeft.Minutes))
+            : Loc.GetString("ghost-respawn-seconds-left", ("time", timeLeft.Seconds));
+            wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
+            // WD EDIT END
         }
     }
 }

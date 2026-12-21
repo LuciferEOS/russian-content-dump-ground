@@ -1,0 +1,28 @@
+using Content.Shared._Reserve.Audio; // Reserve edit: Jukebox Volume
+using Robust.Shared.Audio;
+using Robust.Shared.GameStates;
+
+namespace Content.Goobstation.Shared.StationRadio.Components;
+
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class StationRadioReceiverComponent : Component
+{
+    /// <summary>
+    /// The sound entity being played
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public EntityUid? SoundEntity;
+
+    /// <summary>
+    /// Is the radio turned on
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool Active = true;
+
+    /// <summary>
+    /// Default audio params for the played audio.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    // Reserve edit: Jukebox Volume
+    public AudioParams DefaultParams = AudioParams.Default.WithVolume(ReserveJukeboxAudioComponent.PlaybackVolume).WithMaxDistance(8f); // 8 is just the edge of the screen usually
+}

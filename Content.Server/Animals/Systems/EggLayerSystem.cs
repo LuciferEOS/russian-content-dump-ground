@@ -1,22 +1,8 @@
-// SPDX-FileCopyrightText: 2022 Kara <lunarautomaton6@gmail.com>
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Pieter-Jan Briers <pieterjan.briers@gmail.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Baa <9057997+Baa14453@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Centronias <me@centronias.com>
-// SPDX-FileCopyrightText: 2024 Sirionaut <148076704+Sirionaut@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Tayrtahn <tayrtahn@gmail.com>
-// SPDX-FileCopyrightText: 2024 sirionaut <sirionaut@gmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 SX-7 <92227810+SX-7@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Actions;
 using Content.Server.Animals.Components;
+using Content.Server._Reserve.Animals; // Reserve edit: Maintenance spiders
 using Content.Server.Popups;
 using Content.Shared.Actions.Events;
 using Content.Shared.Mobs.Systems;
@@ -34,7 +20,7 @@ namespace Content.Server.Animals.Systems;
 ///     Gives the ability to lay eggs/other things;
 ///     produces endlessly if the owner does not have a HungerComponent.
 /// </summary>
-public sealed class EggLayerSystem : EntitySystem
+public sealed partial class EggLayerSystem : EntitySystem // Goob - Made Partial
 {
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly ActionsSystem _actions = default!;
@@ -44,30 +30,34 @@ public sealed class EggLayerSystem : EntitySystem
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
 
+    private readonly List<Entity<EggLayerComponent>> _eligibleEggLayers = new(); // Reserve edit: Maintenance spiders
+
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<EggLayerComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<EggLayerComponent, EggLayInstantActionEvent>(OnEggLayAction);
+        SubscribeLocalEvent<EggLayerComponent, ComponentShutdown>(OnShutdown); //_Trauma
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
         var query = EntityQueryEnumerator<EggLayerComponent>();
-        var eligibleEggLayers = new List<Entity<EggLayerComponent>>(); // Goob - self-spawning
+        _eligibleEggLayers.Clear(); // Goob - self-spawning // Reserve edit: Maintenance spiders
         while (query.MoveNext(out var uid, out var eggLayer))
         {
+            // Reserve edit: Maintenance spiders - cheapest check first, so most layers skip the lookups below
+            if (_timing.CurTime < eggLayer.NextGrowth)
+                continue;
+
             // Goobstation - hard hunger requirement
             if (eggLayer.HungerRequired && !HasComp<HungerComponent>(uid))
                 continue;
 
             // Players should be using the action.
             if (HasComp<ActorComponent>(uid))
-                continue;
-
-            if (_timing.CurTime < eggLayer.NextGrowth)
                 continue;
 
             // Randomize next growth time for more organic egglaying.
@@ -78,10 +68,10 @@ public sealed class EggLayerSystem : EntitySystem
 
             // Hungerlevel check/modification is done in TryLayEgg()
             // so it's used for player controlled chickens as well.
-            eligibleEggLayers.Add((uid, eggLayer)); // Goob - self-spawning
+            _eligibleEggLayers.Add((uid, eggLayer)); // Goob - self-spawning // Reserve edit: Maintenance spiders
         }
         // Goob - self-spawning start
-        foreach (var ent in eligibleEggLayers)
+        foreach (var ent in _eligibleEggLayers) // Reserve edit: Maintenance spiders
         {
             TryLayEgg(ent.Owner, ent.Comp);
         }
@@ -108,6 +98,13 @@ public sealed class EggLayerSystem : EntitySystem
         if (_mobState.IsDead(uid))
             return false;
 
+        // Reserve edit start: Maintenance spiders
+        var attempt = new EggLayAttemptEvent();
+        RaiseLocalEvent(uid, ref attempt);
+        if (attempt.Cancelled)
+            return false;
+        // Reserve edit end: Maintenance spiders
+
         // Goobstation - hard hunger requirement
         if (egglayer.HungerRequired && !HasComp<HungerComponent>(uid))
         {
@@ -120,7 +117,7 @@ public sealed class EggLayerSystem : EntitySystem
         {
             if (_hunger.GetHunger(hunger) < egglayer.HungerUsage)
             {
-                _popup.PopupEntity(Loc.GetString("action-popup-lay-egg-too-hungry"), uid, uid);
+                _popup.PopupEntity(Loc.GetString(egglayer.TooHungryPopup), uid, uid); // Reserve edit: Mouse multiply popup
                 return false;
             }
 
@@ -129,14 +126,21 @@ public sealed class EggLayerSystem : EntitySystem
 
         foreach (var ent in EntitySpawnCollection.GetSpawns(egglayer.EggSpawn, _random))
         {
-            Spawn(ent, Transform(uid).Coordinates);
+            SpawnNextToOrDrop(ent, uid); // goob edit
         }
 
         // Sound + popups
         _audio.PlayPvs(egglayer.EggLaySound, uid);
-        _popup.PopupEntity(Loc.GetString("action-popup-lay-egg-user"), uid, uid);
-        _popup.PopupEntity(Loc.GetString("action-popup-lay-egg-others", ("entity", uid)), uid, Filter.PvsExcept(uid), true);
+        _popup.PopupEntity(Loc.GetString(egglayer.LayPopupUser), uid, uid); // Reserve edit: Mouse multiply popup
+        _popup.PopupEntity(Loc.GetString(egglayer.LayPopupOthers, ("entity", uid)), uid, Filter.PvsExcept(uid), true); // Reserve edit: Mouse multiply popup
 
         return true;
+    }
+
+//_Trauma
+// Removes egg laying action when EggLayerComponent is removed from an entity.
+     void OnShutdown(Entity<EggLayerComponent> ent, ref ComponentShutdown args)
+    {
+        _actions.RemoveAction(ent.Comp.Action);
     }
 }

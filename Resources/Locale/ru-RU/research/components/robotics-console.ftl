@@ -1,6 +1,6 @@
 robotics-console-window-title = Роботехническая консоль
-robotics-console-no-cyborgs = Киборги отсутствуют!
-robotics-console-select-cyborg = Выберите киборга из списка выше.
+robotics-console-no-cyborgs = Борги отсутствуют!
+robotics-console-select-cyborg = Выберите борга из списка выше.
 robotics-console-model = [color=gray]Модель:[/color] { $name }
 # name is not formatted to prevent players trolling
 robotics-console-designation = [color=gray]Назначение:[/color]
@@ -14,3 +14,5 @@ robotics-console-locked-message = Управление заблокирован�
 robotics-console-disable = Отключить
 robotics-console-destroy = Уничтожить
 robotics-console-cyborg-destroying = Запущен процесс дистанционного уничтожения { $name }!
+
+robotics-console-hp = [color=gray]Целостность:[/color] [color={ $color }]{ $hp }[/color]%

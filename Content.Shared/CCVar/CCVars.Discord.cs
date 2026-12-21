@@ -1,10 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Simon <63975668+Simyon264@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Palladinium <patrick.chieppe@hotmail.com>
-// SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Svarshik <96281939+lexaSvarshik@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 nazrin <tikufaev@outlook.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.Configuration;
@@ -49,13 +42,13 @@ public sealed partial class CCVars
     ///     URL of the Discord webhook which will relay all custom votes. If left empty, disables the webhook.
     /// </summary>
     public static readonly CVarDef<string> DiscordVoteWebhook =
-        CVarDef.Create("discord.vote_webhook", string.Empty, CVar.SERVERONLY);
+        CVarDef.Create("discord.vote_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL); // Reserve edit: Make all webhooks confidential
 
     /// <summary>
     ///     URL of the Discord webhook which will relay all votekick votes. If left empty, disables the webhook.
     /// </summary>
     public static readonly CVarDef<string> DiscordVotekickWebhook =
-        CVarDef.Create("discord.votekick_webhook", string.Empty, CVar.SERVERONLY);
+        CVarDef.Create("discord.votekick_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL); // Reserve edit: Make all webhooks confidential
 
     /// <summary>
     ///     URL of the Discord webhook which will relay round restart messages.
@@ -68,6 +61,28 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<string> DiscordRoundEndRoleWebhook =
         CVarDef.Create("discord.round_end_role", string.Empty, CVar.SERVERONLY);
+
+
+    /// <summary>
+    ///     The token used to authenticate with Discord. For the Bot to function set: discord.token, discord.guild_id, and discord.prefix.
+    ///     If this is empty, the bot will not connect.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordToken =
+        CVarDef.Create("discord.token", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
+
+    /// <summary>
+    ///     The Discord guild ID to use for commands as well as for several other features.
+    ///     If this is empty, the bot will not connect.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordGuildId =
+        CVarDef.Create("discord.guild_id", string.Empty, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Prefix used for commands for the Discord bot.
+    ///     If this is empty, the bot will not connect.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordPrefix =
+        CVarDef.Create("discord.prefix", "!", CVar.SERVERONLY);
 
     /// <summary>
     ///     URL of the Discord webhook which will relay watchlist connection notifications. If left empty, disables the webhook.
@@ -95,11 +110,35 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<string> DiscordAdminchatWebhook =
         CVarDef.Create("discord.adminchat_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL | CVar.ARCHIVE);
+
+    // Reserve edit start: Reserve Red - BanGuard
+    /// <summary>
+    ///     URL of the Discord webhook which will relay admin logs.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordAdminLogsWebhook =
+        CVarDef.Create("discord.admin_logs_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
+    // Reserve edit end: Reserve Red - BanGuard
+
+    // Reserve edit start: Reserve Red - AdminGuard
+    /// <summary>
+    ///     Webhook for the coin log, used when the bot channel is not available. Falls back to the admin logs webhook.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordAdminCoinWebhook =
+        CVarDef.Create("discord.admin_coin_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
+
+    /// <summary>
+    ///     Webhook for admin security logs, used when the bot channel is not available. No fallback.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordAdminSecurityWebhook =
+        CVarDef.Create("discord.admin_security_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
+    // Reserve edit end: Reserve Red - AdminGuard
+
+    /// <summary>
     ///     URL of the Discord webhook which will receive station news acticles at the round end.
     ///     If left empty, disables the webhook.
     /// </summary>
     public static readonly CVarDef<string> DiscordNewsWebhook =
-        CVarDef.Create("discord.news_webhook", string.Empty, CVar.SERVERONLY);
+        CVarDef.Create("discord.news_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL); // Reserve edit: Make all webhooks confidential
 
     /// <summary>
     ///     HEX color of station news discord webhook's embed.
@@ -113,4 +152,38 @@ public sealed partial class CCVars
     public static readonly CVarDef<bool> DiscordNewsWebhookSendDuringRound =
         CVarDef.Create("discord.news_webhook_send_during_round", false, CVar.SERVERONLY);
 
+    /// <summary>
+    ///     Reserve ooc-chat
+    ///     URL of the Discord OOC webhook.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordOOCChatWebhook =
+        CVarDef.Create("discord.ooc_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL | CVar.ARCHIVE);
+
+    // Reserve edit start: Full discord bot integration
+    /// <summary>
+    ///     Whether the "privately" option of the Discord profile commands defaults to true (ephemeral) when omitted.
+    /// </summary>
+    public static readonly CVarDef<bool> DiscordProfilePrivatelyDefault =
+        CVarDef.Create("discord.profile_privately_default", true, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Per-user cooldown, in seconds, between uses of the lengthy Discord profile commands (/profile, /playtime).
+    ///     0 disables it.
+    /// </summary>
+    public static readonly CVarDef<int> DiscordProfileCooldown =
+        CVarDef.Create("discord.profile_cooldown", 60, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Per-user cooldown, in seconds, between uses of the short Discord profile commands (/balance, /characters, /inventory).
+    ///     0 disables it.
+    /// </summary>
+    public static readonly CVarDef<int> DiscordCommandCooldown =
+        CVarDef.Create("discord.command_cooldown", 5, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Embed line color for embedded discord bot responses.
+    /// </summary>
+    public static readonly CVarDef<int> DiscordEmbedColor =
+        CVarDef.Create("discord.embed_color", 0x992D22, CVar.SERVERONLY);
+    // Reserve edit end: Full discord bot integration
 }

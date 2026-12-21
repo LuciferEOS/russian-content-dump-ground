@@ -1,47 +1,30 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 DrSmugleaf <10968691+DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 DrSmugleaf <drsmugleaf@gmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Ichaie <167008606+Ichaie@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 JORJ949 <159719201+JORJ949@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 MortalBaguette <169563638+MortalBaguette@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Panela <107573283+AgentePanela@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 Poips <Hanakohashbrown@gmail.com>
-// SPDX-FileCopyrightText: 2025 PuroSlavKing <103608145+PuroSlavKing@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 Whisper <121047731+QuietlyWhisper@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 blobadoodle <me@bloba.dev>
-// SPDX-FileCopyrightText: 2025 coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 kamkoi <poiiiple1@gmail.com>
-// SPDX-FileCopyrightText: 2025 shibe <95730644+shibechef@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 tetra <169831122+Foralemes@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._RMC14.LinkAccount;
+using Content.Shared._Reserve.Maecenas; // Reserve edit: Maecenas System
+using Robust.Client.Player; // Reserve edit: Maecenas System
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes; // Reserve edit: Maecenas System
 
 namespace Content.Client._RMC14.LinkAccount;
 
 public sealed class LinkAccountManager : IPostInjectInit
 {
     [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly IPlayerManager _player = default!; // Reserve edit: Maecenas System
+    [Dependency] private readonly IPrototypeManager _prototypes = default!; // Reserve edit: Maecenas System
 
     private readonly List<SharedRMCPatron> _allPatrons = [];
 
     public SharedRMCPatronTier? Tier { get; private set; }
+    public List<SharedRMCPatronTier> Tiers { get; private set; } = [];  // Reserve edit: Maecenas System
     public bool Linked { get; private set; }
-    public Color? GhostColor { get; private set; }
-    public SharedRMCLobbyMessage? LobbyMessage { get; private set; }
-    public SharedRMCRoundEndShoutouts? RoundEndShoutout { get; private set; }
+    public Color? GhostColor { get; set; }  // Reserve edit: Maecenas System
+    public SharedRMCGhostCosmetics? GhostCosmetics { get; set; } // Goob - ghost cosmetics  // Reserve edit: Maecenas System
+    public string? OocIcon { get; set; } // Goob - ooc icon selection  // Reserve edit: Maecenas System
+    public SharedRMCLobbyMessage? LobbyMessage { get; set; }  // Reserve edit: Maecenas System
+    public SharedRMCRoundEndShoutouts? RoundEndShoutout { get; set; }  // Reserve edit: Maecenas System
+    public string? PersonalGhost { get; set; }  // Reserve edit: Maecenas System
 
     public event Action<Guid>? CodeReceived;
     public event Action? Updated;
@@ -54,10 +37,14 @@ public sealed class LinkAccountManager : IPostInjectInit
     private void OnStatus(LinkAccountStatusMsg ev)
     {
         Tier = ev.Patron?.Tier;
+        Tiers = ev.Patron?.Tiers ?? [];  // Reserve edit: Maecenas System
         Linked = ev.Patron?.Linked ?? false;
         GhostColor = ev.Patron?.GhostColor;
+        GhostCosmetics = ev.Patron?.GhostCosmetics; // Goob - ghost cosmetics
+        OocIcon = ev.Patron?.OocIcon; // Goob - ooc icon selection
         LobbyMessage = ev.Patron?.LobbyMessage;
         RoundEndShoutout = ev.Patron?.RoundEndShoutout;
+        PersonalGhost = ev.Patron?.PersonalGhost;  // Reserve edit: Maecenas System
         Updated?.Invoke();
     }
 
@@ -72,9 +59,32 @@ public sealed class LinkAccountManager : IPostInjectInit
         return _allPatrons;
     }
 
+    // Reserve edit start: Maecenas System
+    /// <summary>
+    /// The local player's ckey, for personal perks.
+    /// </summary>
+    public string? Ckey => _player.LocalSession?.Name;
+
+    public bool HasPersonalPerks()
+    {
+        return Ckey is { } ckey && MaecenasPersonal.HasPersonalPerks(_prototypes, ckey);
+    }
+    // Reserve edit end: Maecenas System
+
     public bool CanViewPatronPerks()
     {
-        return Tier is { } tier && (tier.GhostColor || tier.LobbyMessage || tier.RoundEndShoutout);
+        if (HasPersonalPerks())  // Reserve edit: Maecenas System
+            return true;
+
+        return Tier is { } tier &&
+               (tier.GhostColor ||
+                tier.GhostCosmetics || // Goob - ghost cosmetics
+                tier.GhostParticles || // Goob - ghost cosmetics
+                tier.OocIcons || // Goob - ooc icon selection
+                tier.LobbyMessage ||
+                tier.RoundEndShoutout ||
+                tier is not null  // Reserve edit: Maecenas System
+                );
     }
 
     void IPostInjectInit.PostInject()

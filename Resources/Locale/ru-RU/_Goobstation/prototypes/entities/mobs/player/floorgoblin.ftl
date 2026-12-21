@@ -1,0 +1,3 @@
+ent-MobFloorGoblin = гоблин-тапкокрад
+    .desc = Живёт под полом, крадёт обувь, кусает пятки.
+    .suffix = { ent-SimpleSpaceMobBase.suffix }

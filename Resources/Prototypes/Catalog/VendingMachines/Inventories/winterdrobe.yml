@@ -1,16 +1,3 @@
-# SPDX-FileCopyrightText: 2023 Jackal298 <129199891+Jackal298@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 OctoRocket <88291550+OctoRocket@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 faint <46868845+ficcialfaint@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 nmajask <nmajask@gmail.com>
-# SPDX-FileCopyrightText: 2023 potato1234_x <79580518+potato1234x@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Soup-Byte07 <135303377+Soup-Byte07@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Ubaser <134914314+UbaserB@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aineias1 <142914808+Aineias1@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: vendingMachineInventory
@@ -38,7 +25,12 @@
     ClothingOuterWinterColorBrown: 2
     ClothingOuterWinterColorBlack: 2
     ClothingOuterWinterColorGray: 2
-    ClothingOuterWinterColorWhite: 2 #goob end
+    ClothingOuterWinterColorWhite: 2
+    ClothingUniformJumpskirtYellowTurtleneckDress: 2
+    ClothingUniformJumpskirtBlueTurtleneckDress: 2
+    ClothingUniformJumpskirtGreenTurtleneckDress: 2
+    ClothingUniformJumpskirtPurpleTurtleneckDress: 2
+    ClothingUniformJumpskirtRedTurtleneckDress: 2  #goob end
     ClothingShoesBootsWinter: 6
     ClothingOuterFlannelRed: 2
     ClothingOuterFlannelBlue: 2
@@ -47,12 +39,19 @@
     ClothingHeadHatCanadaBeanie: 4
     ClothingHeadHatSantahat: 2
     ClothingHeadHatXmasCrown: 2
-
-  contrabandInventory: # Goobstation
-    ClothingOuterDavidsJacket: 1
-
-  emaggedInventory:
+    # Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
+    # ClothingHeadHatUshanka: 3
+    # ClothingHandsGlovesFingerless: 3
+    # ClothingOuterHoodieBlack: 2
+    # ClothingOuterHoodieGrey: 2
+    # ClothingOuterPonchoClassic: 2
+    # Reserve edit end: Christmas on Reserve
+  contrabandInventory:
+    ClothingOuterDavidsJacket: 1 # Goobstation
     ClothingNeckScarfStripedSyndieGreen: 3
     ClothingNeckScarfStripedSyndieRed: 3
-    ClothingNeckScarfStripedCentcom: 3
-    ClothingOuterCoatSpaceAsshole: 1
+    ClothingNeckScarfStripedCentcom: 3 # Goobstation
+    ClothingOuterCoatSpaceAsshole: 1 # Goobstation
+    ClothingOuterWinterCosmic: 1 # Goobstation
+    # ClothingOuterWinterWeb: 1 # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+    # ClothingShoesBootsWinterWeb: 1 # Reserve edit: Christmas on Reserve  # Uncomment on Christmas

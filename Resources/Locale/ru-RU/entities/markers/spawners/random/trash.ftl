@@ -1,6 +1,9 @@
-ent-RandomSpawner = спавнер мусор
+ent-RandomSpawner = спавнер - мусор
     .desc = { ent-MarkerBase.desc }
     .suffix = 50
 ent-RandomSpawner100 = { ent-RandomSpawner }
-    .suffix = 100
     .desc = { ent-RandomSpawner.desc }
+    .suffix = 100
+ent-RandomBananaPeel90 = спавнер - случайная банановая кожура
+    .desc = { ent-RandomSpawner.desc }
+    .suffix = 90

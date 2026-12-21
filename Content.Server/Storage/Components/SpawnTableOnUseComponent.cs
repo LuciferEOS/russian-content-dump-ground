@@ -1,11 +1,8 @@
-// SPDX-FileCopyrightText: 2024 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.EntityTable.EntitySelectors;
+using Robust.Shared.Audio; // Reserve edit: Christmas on Reserve
 
 namespace Content.Server.Storage.Components;
 
@@ -20,4 +17,7 @@ public sealed partial class SpawnTableOnUseComponent : Component
     /// </summary>
     [DataField(required: true)]
     public EntityTableSelector Table = default!;
+
+    [DataField] // Reserve edit: Christmas on Reserve
+    public SoundSpecifier? Sound; // Reserve edit: Christmas on Reserve
 }

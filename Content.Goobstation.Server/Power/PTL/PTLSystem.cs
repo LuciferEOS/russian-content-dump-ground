@@ -1,205 +1,234 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 IrisTheAmped <iristheamped@gmail.com>
-// SPDX-FileCopyrightText: 2025 SoundingExpert <204983230+SoundingExpert@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 john git <113782077+whateverusername0@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 whateverusername0 <whateveremail>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Numerics;
+using Content.Goobstation.Server.ContinuousBeam;
+using Content.Goobstation.Shared.ContinuousBeam;
 using Content.Goobstation.Shared.Power.PTL;
+using Content.Server.Administration.Logs;
+using Content.Server.Cargo.Systems;
 using Content.Server.Flash;
-using Content.Server.Popups;
 using Content.Server.Power.Components;
-using Content.Server.Power.SMES;
-using Content.Server.Stack;
-using Content.Server.Weapons.Ranged.Systems;
-using Content.Shared.Emag.Components;
+using Content.Server.Power.EntitySystems;
+using Content.Server.Station.Systems;
+using Content.Shared.Audio;
+using Content.Shared.Cargo.Components;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Examine;
-using Content.Shared.Interaction;
+using Content.Shared.Eye.Blinding.Systems;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Radiation.Components;
-using Content.Shared.Stacks;
-using Content.Shared.Tag;
-using Content.Shared.Weapons.Ranged;
-using Content.Shared.Weapons.Ranged.Components;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
-using Robust.Shared.Map;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
-using System.Numerics;
-using System.Text;
 
 namespace Content.Goobstation.Server.Power.PTL;
 
 public sealed partial class PTLSystem : EntitySystem
 {
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly IGameTiming _time = default!;
-    [Dependency] private readonly IPrototypeManager _protMan = default!;
-    [Dependency] private readonly FlashSystem _flash = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly StackSystem _stack = default!;
-    [Dependency] private readonly AudioSystem _aud = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private SharedAmbientSoundSystem _ambient = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private ContinuousBeamSystem _beam = default!;
+    [Dependency] private BlindableSystem _blindable = default!;
+    [Dependency] private CargoSystem _cargo = default!;
+    [Dependency] private EmagSystem _emag = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private FlashSystem _flash = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
-    [ValidatePrototypeId<StackPrototype>] private readonly string _stackCredits = "Credit";
-    [ValidatePrototypeId<TagPrototype>] private readonly string _tagScrewdriver = "Screwdriver";
-    [ValidatePrototypeId<TagPrototype>] private readonly string _tagMultitool = "Multitool";
-
-    private readonly SoundPathSpecifier _soundKaching = new("/Audio/Effects/kaching.ogg");
-    private readonly SoundPathSpecifier _soundSparks = new("/Audio/Effects/sparks4.ogg");
-    private readonly SoundPathSpecifier _soundPower = new("/Audio/Effects/tesla_consume.ogg");
+    private EntityQuery<RadiationSourceComponent> _radQuery;
+    private EntityQuery<StationBankAccountComponent> _bankQuery;
+    private EntityQuery<ContinuousBeamComponent> _beamQuery;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        UpdatesAfter.Add(typeof(SmesSystem));
-        SubscribeLocalEvent<PTLComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeLocalEvent<PTLComponent, AfterInteractUsingEvent>(OnAfterInteractUsing);
+        UpdatesAfter.Add(typeof(PowerNetSystem));
+
+        _radQuery = GetEntityQuery<RadiationSourceComponent>();
+        _bankQuery = GetEntityQuery<StationBankAccountComponent>();
+        _beamQuery = GetEntityQuery<ContinuousBeamComponent>();
+
         SubscribeLocalEvent<PTLComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<PTLComponent, GotEmaggedEvent>(OnEmagged);
+
+        InitializeUi();
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        var eqe = EntityQueryEnumerator<PTLComponent>();
-
-        while (eqe.MoveNext(out var uid, out var ptl))
+        var curTime = _timing.CurTime;
+        var query = EntityQueryEnumerator<PTLComponent, PowerNetworkBatteryComponent, BatteryChargerComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var ptl, out var netBattery, out var charger, out var xform))
         {
-            if (!ptl.Active) continue;
+            UpdateInput((uid, ptl), netBattery, charger, frameTime);
 
-            if (_time.CurTime > ptl.NextShotAt)
-            {
-                ptl.NextShotAt = _time.CurTime + TimeSpan.FromSeconds(ptl.ShootDelay);
-                Tick((uid, ptl));
-            }
+            if (curTime < ptl.NextProcess)
+                continue;
+
+            ptl.NextProcess = curTime + ptl.ProcessInterval;
+            Process((uid, ptl, xform));
         }
     }
 
-    private void Tick(Entity<PTLComponent> ent)
+    private void UpdateInput(Entity<PTLComponent> ent, PowerNetworkBatteryComponent netBattery, BatteryChargerComponent charger, float frameTime)
     {
-        if (!TryComp<BatteryComponent>(ent, out var battery)
-        || battery.CurrentCharge < ent.Comp.MinShootPower)
+        var ptl = ent.Comp;
+        var battery = netBattery.NetworkBattery;
+
+        if (battery.CurrentStorage > 0)
+        {
+            ptl.Charge = Math.Min(ptl.Capacity, ptl.Charge + battery.CurrentStorage);
+            battery.CurrentStorage = 0;
+        }
+
+        var network = charger.Net?.NetworkNode;
+        ptl.GridSurplus = network == null
+            ? 0
+            : Math.Max(0, network.LastCombinedSupply - network.LastCombinedLoad + battery.DesiredPower);
+
+        var pulling = 0.0;
+        if (ptl.InputEnabled && network != null && frameTime > 0)
+        {
+            var setpoint = ptl.InputNumber * ptl.InputUnit.Multiplier();
+            var room = (ptl.Capacity - ptl.Charge) / frameTime;
+            pulling = Math.Max(0, Math.Min(Math.Min(setpoint, ptl.GridSurplus), room));
+        }
+
+        ptl.InputPulling = pulling;
+        ptl.Inputting = pulling > 0;
+        netBattery.MaxChargeRate = (float) pulling;
+        battery.Capacity = (float) Math.Max(pulling, 1);
+    }
+
+    private void Process(Entity<PTLComponent, TransformComponent> ent)
+    {
+        var (uid, ptl, xform) = ent;
+        var dt = ptl.ProcessInterval.TotalSeconds;
+
+        var wasFiring = ptl.Firing;
+        var oldLevel = ptl.ChargeLevel;
+        var oldInputActive = ptl.InputActive;
+
+        var setpoint = Math.Max(ptl.MinimumOutput, ptl.OutputNumber * ptl.OutputUnit.Multiplier());
+        _beamQuery.TryComp(uid, out var beam);
+        var canFire = beam != null
+                      && ptl.OutputEnabled
+                      && xform.Anchored
+                      && ptl.Charge >= ptl.MinimumOutput * dt;
+
+        if (canFire && beam != null)
+        {
+            ptl.OutputLevel = Math.Min(ptl.Charge / dt, setpoint);
+            ptl.Firing = true;
+
+            beam.DamageMultiplier = (float) Math.Clamp(ptl.OutputLevel / ptl.BeamDamagePowerReference, 0, ptl.MaxBeamDamageMultiplier);
+            _beam.SetLocalDirection((uid, beam), ptl.ReversedFiring ? new Vector2(0f, 1f) : new Vector2(0f, -1f));
+            _beam.SetActive((uid, beam), true);
+
+            ptl.Obstructed = true;
+            if (_beam.TryTrace((uid, beam), null, out var trace))
+            {
+                ptl.Obstructed = trace.Blocker != null;
+                FlashOnlookers((uid, ptl), trace.Start, trace.Direction, ptl.OutputLevel);
+            }
+
+            if (!ptl.Obstructed)
+                SellPower((uid, ptl), ptl.OutputLevel * dt, dt);
+
+            ptl.Charge = Math.Max(0, ptl.Charge - ptl.OutputLevel * dt);
+        }
+        else
+        {
+            ptl.OutputLevel = 0;
+            ptl.Firing = false;
+            ptl.Obstructed = false;
+            _beam.SetActive(uid, false);
+
+            if (wasFiring && ptl.OutputEnabled)
+                _audio.PlayPvs(ptl.DepletedSound, uid);
+        }
+
+        UpdateRadiation((uid, ptl), ptl.Firing ? ptl.OutputLevel : 0);
+
+        ptl.InputActive = ptl.Inputting;
+        if (oldInputActive != ptl.InputActive)
+            _ambient.SetAmbience(uid, ptl.InputActive);
+
+        var displayOutput = ptl.Firing ? ptl.OutputLevel : setpoint;
+        ptl.ChargeLevel = (int) Math.Clamp(Math.Ceiling(ptl.Charge / (displayOutput * ptl.ChargeDisplayTime.TotalSeconds) * 6), 0, 6);
+
+        if (wasFiring != ptl.Firing
+            || oldLevel != ptl.ChargeLevel
+            || oldInputActive != ptl.InputActive)
+            Dirty(uid, ptl);
+
+        UpdateUi((uid, ptl));
+    }
+
+    private void SellPower(Entity<PTLComponent> ent, double joules, double dt)
+    {
+        var ptl = ent.Comp;
+        if (joules <= 0 || dt <= 0)
             return;
 
-        Shoot((ent, ent.Comp, battery));
-        Dirty(ent);
-    }
+        var power = joules / dt;
+        var credits = ptl.MaxCreditsPerSecond * power / (power + ptl.CreditHalfPower) * dt;
+        if (!double.IsFinite(credits) || credits <= 0)
+            return;
 
-    private void Shoot(Entity<PTLComponent, BatteryComponent> ent)
-    {
-        var megajoule = 1e6;
+        ptl.TotalEnergy += joules;
+        ptl.TotalEarnings += credits;
+        ptl.UnsentEarnings += credits;
 
-        var charge = ent.Comp2.CurrentCharge / megajoule;
-        // some random formula i found in bounty thread i popped it into desmos i think it looks good
-        var spesos = (int) (charge * 500 / (Math.Log(charge * 5) + 1));
+        if (ptl.UnsentEarnings < ptl.PayoutThreshold)
+            return;
 
-        if (charge <= 0 || !double.IsFinite(spesos) || spesos < 0) return;
+        if (_station.GetOwningStation(ent.Owner) is not { } station
+            || !_bankQuery.TryComp(station, out var bank))
+            return;
 
-        // scale damage from energy
-        if (TryComp<HitscanBatteryAmmoProviderComponent>(ent, out var hitscan))
-        {
-            hitscan.FireCost = (float) (charge * megajoule);
-            var prot = _protMan.Index<HitscanPrototype>(hitscan.Prototype);
-            prot.Damage = ent.Comp1.BaseBeamDamage * charge * 2f;
-        }
-
-        if (TryComp<GunComponent>(ent, out var gun))
-        {
-            if (!TryComp<TransformComponent>(ent, out var xform))
-                return;
-
-            var localDirectionVector = Vector2.UnitY * -1;
-            if (ent.Comp1.ReversedFiring)
-                localDirectionVector *= -1f;
-
-            var directionInParentSpace = xform.LocalRotation.RotateVec(localDirectionVector);
-
-            var targetCoords = xform.Coordinates.Offset(directionInParentSpace);
-
-            _gun.AttemptShoot(ent, ent, gun, targetCoords);
-        }
-
-        // EVIL behavior......
-        if (charge >= ent.Comp1.PowerEvilThreshold)
-        {
-            var evil = (float) (charge / ent.Comp1.PowerEvilThreshold);
-
-            if (TryComp<RadiationSourceComponent>(ent, out var rad))
-                rad.Intensity = evil;
-
-            _flash.FlashArea((ent, null), ent, evil, evil);
-        }
-
-        ent.Comp1.SpesosHeld += spesos;
-    }
-
-    private void OnInteractHand(Entity<PTLComponent> ent, ref InteractHandEvent args)
-    {
-        ent.Comp.Active = !ent.Comp.Active;
-        var enloc = ent.Comp.Active ? Loc.GetString("ptl-enabled") : Loc.GetString("ptl-disabled");
-        var enabled = Loc.GetString("ptl-interact-enabled", ("enabled", enloc));
-        _popup.PopupEntity(enabled, ent, Content.Shared.Popups.PopupType.SmallCaution);
-        _aud.PlayPvs(_soundPower, args.User);
-
-        Dirty(ent);
-    }
-
-    private void OnAfterInteractUsing(Entity<PTLComponent> ent, ref AfterInteractUsingEvent args)
-    {
-        var held = args.Used;
-
-        if (_tag.HasTag(held, _tagScrewdriver))
-        {
-            var delay = ent.Comp.ShootDelay + 1;
-            if (delay > ent.Comp.ShootDelayThreshold.Max)
-                delay = ent.Comp.ShootDelayThreshold.Min;
-            ent.Comp.ShootDelay = delay;
-            _popup.PopupEntity(Loc.GetString("ptl-interact-screwdriver", ("delay", ent.Comp.ShootDelay)), ent);
-            _aud.PlayPvs(_soundSparks, args.User);
-        }
-
-        if (_tag.HasTag(held, _tagMultitool))
-        {
-            var stackPrototype = _protMan.Index<StackPrototype>(_stackCredits);
-            _stack.Spawn((int) ent.Comp.SpesosHeld, stackPrototype, Transform(args.User).Coordinates);
-            ent.Comp.SpesosHeld = 0;
-            _popup.PopupEntity(Loc.GetString("ptl-interact-spesos"), ent);
-            _aud.PlayPvs(_soundKaching, args.User);
-        }
-
-        Dirty(ent);
+        var payout = (int) Math.Floor(ptl.UnsentEarnings);
+        _cargo.UpdateBankAccount((station, bank), payout, ptl.PayoutDistribution);
+        ptl.UnsentEarnings -= payout;
     }
 
     private void OnExamine(Entity<PTLComponent> ent, ref ExaminedEvent args)
     {
-        var sb = new StringBuilder();
-        var enloc = ent.Comp.Active ? Loc.GetString("ptl-enabled") : Loc.GetString("ptl-disabled");
-        sb.AppendLine(Loc.GetString("ptl-examine-enabled", ("enabled", enloc)));
-        sb.AppendLine(Loc.GetString("ptl-examine-spesos", ("spesos", ent.Comp.SpesosHeld)));
-        sb.AppendLine(Loc.GetString("ptl-examine-screwdriver"));
-        args.PushMarkup(sb.ToString());
+        if (!args.IsInDetailsRange)
+            return;
+
+        using (args.PushGroup(nameof(PTLComponent)))
+        {
+            args.PushMarkup(Loc.GetString("ptl-examine-status",
+                ("input", Loc.GetString(ent.Comp.InputEnabled ? "ptl-enabled" : "ptl-disabled")),
+                ("output", Loc.GetString(ent.Comp.Firing ? "ptl-firing" : "ptl-idle"))));
+            args.PushMarkup(Loc.GetString("ptl-examine-charge", ("charge", ent.Comp.Charge)));
+            args.PushMarkup(Loc.GetString("ptl-examine-earnings",
+                ("unsent", (int) ent.Comp.UnsentEarnings),
+                ("total", (int) ent.Comp.TotalEarnings),
+                ("energy", ent.Comp.TotalEnergy)));
+        }
     }
 
-    private void OnEmagged(EntityUid uid, PTLComponent component, ref GotEmaggedEvent args)
+    private void OnEmagged(Entity<PTLComponent> ent, ref GotEmaggedEvent args)
     {
-        if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
+        if (!_emag.CompareFlag(args.Type, EmagType.Interaction)
+            || _emag.CheckFlag(ent, EmagType.Interaction)
+            || ent.Comp.ReversedFiring)
             return;
 
-        if (_emag.CheckFlag(uid, EmagType.Interaction))
-            return;
-
-        if (component.ReversedFiring)
-            return;
-
-        component.ReversedFiring = true;
+        ent.Comp.ReversedFiring = true;
+        Dirty(ent);
         args.Handled = true;
     }
 }

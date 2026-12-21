@@ -1,0 +1,147 @@
+ent-CMPlatformBase = платформа
+    .desc = Квадратная металлическая поверхность на четырёх ножках.
+
+ent-CMPlatformBaseBroken = разрушенная платформа
+    .desc = Квадратная металлическая поверхность на четырёх ножках. Она разрушена.
+ent-CMPlatformBaseDestructible = { ent-CMPlatformBase }
+    .desc = { ent-CMPlatformBase.desc }
+ent-CMPlatformBroken = { ent-CMPlatformBaseBroken }
+    .desc = { ent-CMPlatformBaseBroken.desc }
+ent-CMPlatform = платформа
+    .desc = Квадратная металлическая поверхность на четырёх ножках.
+ent-CMPlatformCorner = платформа
+    .desc = Квадратная металлическая поверхность на четырёх ножках.
+ent-RMCPlatformCornerSmall = платформа
+    .desc = Квадратная металлическая поверхность на четырёх ножках.
+ent-RMCPlatformRound = платформа
+    .desc = Квадратная металлическая поверхность на четырёх ножках.
+ent-RMCPlatformStairRight = { ent-CMPlatform }
+    .desc = { ent-CMPlatform.desc }
+ent-RMCPlatformStairLeft = { ent-CMPlatform }
+    .desc = { ent-CMPlatform.desc }
+ent-RMCPlatformKutjevo = возвышенный металлический край
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими или построить мосты. Пожалуй, на него можно забраться.
+ent-RMCPlatformKutjevoBroken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformKutjevoCornerSmall = возвышенный металлический угол
+    .desc = Угол того, что выглядит как приподнятый кусок металла, часто используемый для создания иллюзии высоты в неевклидовых 2D-пространствах. Но вы этого не знаете, вы просто космонавт с винтовкой.
+ent-RMCPlatformKutjevoSM = возвышенный металлический край
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими или построить мосты. Пожалуй, на него можно забраться.
+ent-RMCPlatformKutjevoSMCorner = возвышенный металлический край
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими или построить мосты. Пожалуй, на него можно забраться.
+ent-RMCPlatformKutjevoSMRound = возвышенный металлический край
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими или построить мосты. Пожалуй, на него можно забраться.
+ent-RMCPlatformKutjevoStairRight = возвышенный металлический край
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими или построить мосты. Пожалуй, на него можно забраться.
+ent-RMCPlatformKutjevoStairLeft = возвышенный металлический край
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими или построить мосты. Пожалуй, на него можно забраться.
+ent-RMCPlatformShiva = возвышенная резиновая платформа
+    .desc = Надёжная сталь и полимерный заменитель резины. Не трескается на морозе.
+ent-RMCPlatformShivaBroken = разрушенная резиновая платформа
+    .desc = Надёжная сталь и полимерный заменитель резины. Не трескается на морозе. Она разрушена.
+ent-RMCPlatformShivaCornerSmall = возвышенная резиновая платформа
+    .desc = Надёжная сталь и полимерный заменитель резины. Не трескается на морозе.
+ent-RMCPlatformKutjevoRock = возвышенный каменный край
+    .desc = Груда камней и валунов, за которые удобно цепляться и через которые удобно перелезать. Обозначает перепад высоты. Пожалуй, на неё можно забраться.
+ent-RMCPlatformKutjevoRockBroken = разрушенный возвышенный каменный край
+    .desc = Груда камней и валунов, за которые удобно цепляться и через которые удобно перелезать. Обозначает перепад высоты. Пожалуй, на неё можно забраться. Она разрушена.
+ent-RMCPlatformKutjevoRockCornerSmall = возвышенный каменный угол
+    .desc = Груда камней и валунов, венчающая край удобных метровых отрезков стенок по грудь, на которые отлично можно забраться.
+ent-RMCPlatformHybrisaEdge = возвышенный металлический край
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformHybrisaEdgeBroken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformHybrisaEdgeCornerSmall = возвышенный металлический угол
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Это угол.
+ent-RMCPlatformHybrisa = возвышенная металлическая платформа
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformHybrisaBroken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformHybrisaCornerSmall = возвышенный металлический угол
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Это угол.
+ent-RMCPlatformHybrisaTwo = возвышенная металлическая платформа
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformHybrisa2Broken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformHybrisaTwoCornerSmall = возвышенный металлический угол
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Это угол.
+ent-RMCPlatformHybrisaThree = возвышенная металлическая платформа
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformHybrisa3Broken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformHybrisaThreeCorner = возвышенная металлическая платформа
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformHybrisaThreeStair = возвышенная металлическая платформа
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformHybrisaThreeStairAlt = возвышенная металлическая платформа
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformHybrisaThreeCornerSmall = возвышенный металлический угол
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Это угол.
+ent-RMCPlatformHybrisaRock = возвышенный каменный край
+    .desc = Груда камней и валунов, за которые удобно цепляться и через которые удобно перелезать. Обозначает перепад высоты. Пожалуй, на неё можно забраться.
+ent-RMCPlatformHybrisaRockBroken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformHybrisaRockCornerSmall = возвышенный каменный угол
+    .desc = Груда камней и валунов, венчающая край удобных метровых отрезков стенок по грудь, на которые отлично можно забраться.
+ent-RMCPlatformHybrisaStone = возвышенная каменная платформа
+    .desc = Приподнятый каменный уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformHybrisaStoneBroken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformHybrisaStoneCornerSmall = возвышенный каменный угол
+    .desc = Приподнятый каменный уровень, часто используемый, чтобы поднять одни участки над другими. Это угол.
+ent-RMCPlatformSandstone = песчаная платформа
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими или построить мосты. Пожалуй, на него можно забраться.
+ent-RMCPlatformSandstoneBroken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformSandstoneCornerSmall = угол песчаной платформы
+    .desc = Угол того, что выглядит как приподнятый кусок металла, часто используемый для создания иллюзии высоты в неевклидовых 2D-пространствах. Но вы этого не знаете, вы просто космонавт с винтовкой.
+ent-RMCPlatformSandstoneStairRight = ступеньки песчаной платформы
+    .desc = { ent-CMPlatform.desc }
+ent-RMCPlatformSandstoneStairLeft = ступеньки песчаной платформы
+    .desc = { ent-CMPlatform.desc }
+
+
+# Shiva Rock
+
+ent-RMCPlatformShivaRock = ледяной каменный край
+    .desc = Сплошная глыба безжизненных камней и льда. Похоже, на неё можно забраться, хоть и с трудом.
+ent-RMCPlatformShivaRockBroken = разрушенный ледяной каменный край
+    .desc = Сплошная глыба безжизненных камней и льда. Похоже, на неё можно забраться, хоть и с трудом. Она разрушена.
+ent-RMCPlatformShivaRockCornerSmall = ледяной каменный угол
+    .desc = Сплошная глыба безжизненных камней и льда.
+
+
+# Sorokyne Strata
+
+ent-RMCPlatformStrata = возвышенный металлический край
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformStrataBroken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformStrataStair = { ent-RMCPlatformStrata }
+    .desc = { ent-RMCPlatformStrata.desc }
+ent-RMCPlatformStrataStairAlt = { ent-RMCPlatformStrata }
+    .desc = { ent-RMCPlatformStrata.desc }
+ent-RMCPlatformStrataCornerSmall = возвышенный металлический угол
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Это угол.
+ent-RMCPlatformStrataTwo = возвышенный металлический край
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformStrata2Broken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformStrataTwoCornerSmall = возвышенный металлический угол
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Это угол.
+ent-RMCPlatformStrataThree = возвышенный металлический край
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Пожалуй, на него можно забраться.
+ent-RMCPlatformStrata3Broken = { ent-CMPlatformBroken }
+    .desc = { ent-CMPlatformBroken.desc }
+ent-RMCPlatformStrataThreeCornerSmall = возвышенный металлический угол
+    .desc = Приподнятый металлический уровень, часто используемый, чтобы поднять одни участки над другими. Это угол.
+
+# Sorokyne Rock
+
+ent-RMCPlatformStrataRock = ледяной каменный край
+    .desc = Сплошная глыба безжизненных камней и льда. Похоже, на неё можно забраться, хоть и с трудом.
+ent-RMCPlatformStrataRockBroken = разрушенный ледяной каменный край
+    .desc = Сплошная глыба безжизненных камней и льда. Похоже, на неё можно забраться, хоть и с трудом. Она разрушена.
+ent-RMCPlatformStrataRockCornerSmall = ледяной каменный угол
+    .desc = Сплошная глыба безжизненных камней и льда.
+

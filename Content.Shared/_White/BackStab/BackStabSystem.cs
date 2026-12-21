@@ -1,9 +1,6 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Spatison <137375981+Spatison@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Numerics;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Mobs.Components;
@@ -29,6 +26,8 @@ public sealed class BackStabSystem : EntitySystem
     public static readonly SoundSpecifier BackstabSound =
         new SoundPathSpecifier("/Audio/_Goobstation/Weapons/Effects/guillotine.ogg");
 
+    public static readonly string BackstabDamageType = "Slash"; // Reserve - replace literals with vars
+
     public override void Initialize()
     {
         base.Initialize();
@@ -50,7 +49,7 @@ public sealed class BackStabSystem : EntitySystem
 
         var damage = total * ent.Comp.DamageMultiplier;
 
-        args.BonusDamage += new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>("Slash"), damage - total);
+        args.BonusDamage += new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>(BackstabDamageType), damage - total); // Reserve - replace literals with vars
     }
 
     public bool TryBackstab(EntityUid target,
@@ -71,11 +70,13 @@ public sealed class BackStabSystem : EntitySystem
 
         var xform = Transform(target);
         var userXform = Transform(user);
-        var v1 = -_transform.GetWorldRotation(xform).ToWorldVec();
-        var v2 = _transform.GetWorldPosition(userXform) - _transform.GetWorldPosition(xform);
-        var angle = Vector3.CalculateAngle(new Vector3(v1), new Vector3(v2));
+        var a1 = (_transform.GetWorldRotation(xform) + MathHelper.PiOver2).Reduced();
+        var a2 = new Angle(_transform.GetWorldPosition(userXform) - _transform.GetWorldPosition(xform));
+        // when you are facing the same direction as the target (their back is turned)
+        // angle is close to 0, when you are facing eachother the angle is close to 180
+        var angle = new Angle(Math.Abs(a1.Theta - a2.Theta));
 
-        if (angle > tolerance.Theta)
+        if (angle > tolerance)
             return false;
 
         BackstabEffects(target, showPopup, playSound);

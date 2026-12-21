@@ -1,21 +1,11 @@
 <!--
-SPDX-FileCopyrightText: 2023 Derby <Derby@ss14>
-SPDX-FileCopyrightText: 2023 DerbyX <50932435+DerbyX@users.noreply.github.com>
-SPDX-FileCopyrightText: 2023 Kara <lunarautomaton6@gmail.com>
-SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-SPDX-FileCopyrightText: 2024 Ghagliiarghii <68826635+Ghagliiarghii@users.noreply.github.com>
-SPDX-FileCopyrightText: 2024 Psychpsyo <60073468+Psychpsyo@users.noreply.github.com>
-SPDX-FileCopyrightText: 2024 Tayrtahn <tayrtahn@gmail.com>
-SPDX-FileCopyrightText: 2024 UBlueberry <161545003+UBlueberry@users.noreply.github.com>
-SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 <Document>
   # Minor Antagonists
 
-  Most if not all Minor Antagonists are ghost-controlled roles that gives dead people new ways to cause chaos around the station. They are spawned by random events.
+  Minor Antagonists are ghost-controlled roles that give dead people a second chance to interact (and cause chaos!) around the station. They are spawned by random events.
 
   # Paradox Clone
 
@@ -23,7 +13,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <GuideEntityEmbed Entity="ParadoxCloneDummy"/>
   </Box>
 
-  A perfect copy of a random crewmember that was thrown into our universe by a space-time anomaly. To fix the paradox and survive they have to find and kill their original counterpart. They have no special abilities, but are have identical appearance, DNA, fingerprints, clothing, equipment and IDs, making it hard to figure out who is the orginal and who is the clone, unless you know your fellow crewmembers well.
+  A perfect copy of a random crewmember that was thrown into our universe by a space-time anomaly. To fix the paradox and survive they have to find and kill their original counterpart.
+
+They have no special abilities, but are identical in appearance, DNA, fingerprints, clothing, equipment and IDs, making it hard to figure out who is the original and who is the clone... unless you know your fellow crewmembers well!
 
   # Revenant
 
@@ -54,7 +46,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - You can conjure a cloud of [color=#77b58e]ammonia[/color] using [color=purple][italic]Rat King's Domain[/italic][/color]. This purple gas is mildly poisonous to humans but heals rats.
   - [color=#9daa98][italic]Rummage[/italic][/color] through a disposal unit by using the context menu. Use this to find [bold]scraps of food[/bold] to grow your army.
   - Besides your abilities, [bold]you are stronger than most other animals.[/bold] You and your servants are capable of speech and you're both small enough to fit under airlocks and tables.
-  - [bold]Your underlings are still very fragile![/bold] Beware of spacings, explosions and the buisness end of a melee weapon.
+  - [bold]Your underlings are still very fragile![/bold] Beware of spacings, explosions and the business end of a melee weapon.
 
   # Space Dragon
 
@@ -84,5 +76,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   Slimes and spiders have no remarkable features, but will [color=cyan]infest the station[/color] from time to time regardless. Both will give chase and attack anything they see.
   - Slimes may [bold]deal extra cellular or poison damage[/bold], based upon their color. Water hurts them just as it would hurt a slime person.
-  - Spiders have a venomous bite and can [bold]create webs[/bold] that are hard to move though. Webs are easily destroyed with a blade. They can also pry open doors, windoors, and airlocks.
+  - Spiders have a venomous bite and can [bold]create webs[/bold] that are hard to move through, but are easily destroyed with a blade. They can also pry open doors, windoors, and airlocks.
+
+  # Maintenance Spiders
+
+  <Box>
+    <GuideEntityEmbed Entity="EggMaintSpiderFertilized" Caption=""/>
+    <GuideEntityEmbed Entity="MobMaintSpiderling" Caption=""/>
+    <GuideEntityEmbed Entity="MobMaintSpider"/>
+    <GuideEntityEmbed Entity="SpiderWebPassage" Caption=""/>
+  </Box>
+
+  Maintenance spiders are small, ghost-controlled spiders that crawl out of the vents and [color=#8c8c8c]infest the maintenance tunnels[/color]. They work as a team with every other maintenance spider on the station.
+  - Your bite is weak, but it injects [color=#b0d8ff]chloral hydrate[/color], which puts your victims to sleep.
+  - You are small enough to crawl [bold]under tables[/bold] and [bold]through vents[/bold], but you can't open doors just by walking into them.
+  - Your hunger slowly refills on its own. Once you have enough, use [color=yellow][italic]Lay Egg[/italic][/color] to lay an egg. After a minute it hatches into a [bold]spiderling[/bold], which grows into a new maintenance spider for another ghost to take over after a few more minutes. [bold]Spiderlings are fragile[/bold], and a dead spiderling never grows up. No more than [bold]8[/bold] maintenance spiders can be alive at once, eggs and spiderlings included.
+  - Use [color=#8c8c8c][italic]Web Passage[/italic][/color] to spend 10 seconds weaving a [bold]dense web[/bold] on your tile. It blocks the way for anyone bigger than a small critter, and slows down every non-spider that does squeeze through. It is much tougher than a regular web. Moving or taking damage interrupts the weaving.
+  - Talk to all other spiders on the station through the [color=#8c8c8c]Spidermind[/color] by starting your message with [bold]+i[/bold].
 </Document>

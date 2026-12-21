@@ -16,6 +16,7 @@
 
 # spawn animation, spawns actual god when it ends
 - type: entity
+  categories: [ HideSpawnMenu ]
   parent: MobCosmicGodBase
   id: MobCosmicGodSpawn
   suffix: Spawn
@@ -49,6 +50,7 @@
        enabled: true
 
 - type: entity
+  categories: [ HideSpawnMenu ]
   parent: [MobCosmicGodBase, BaseMob]
   id: MobCosmicGod
   components:
@@ -85,12 +87,15 @@
   - type: MovementIgnoreGravity
   - type: GhostHearing
   - type: Physics
-    bodyType: Dynamic
+    bodyType: KinematicController
     bodyStatus: InAir
   - type: CanMoveInAir
   - type: WarpPoint
     follow: true
-    location: The Unknown
+    blacklist:
+      tags:
+      - GhostOnlyWarp
+    location: Неизвестность  # Reserve edit: Ghost warp menu
   - type: CosmicGod
   - type: CosmicCultExamine
     cultistText: cosmic-examine-text-god
@@ -120,3 +125,6 @@
     raffle:
         settings: short
   - type: GhostTakeoverAvailable
+  - type: Tag
+    tags:
+      - GhostOnlyWarp

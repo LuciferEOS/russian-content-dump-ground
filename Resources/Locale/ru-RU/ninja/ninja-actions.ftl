@@ -2,7 +2,7 @@ ninja-no-power = Недостаточно заряда в батарее кос�
 ninja-revealed = Вас раскрыли!
 ninja-suit-cooldown = Костюму нужно время, чтобы восстановиться после последней атаки.
 ninja-cell-downgrade = Костюм примет только такую батарейку, которая лучше нынешней!
-ninja-cell-too-large = This power source does not fit in the ninja suit!
+ninja-cell-too-large = Этот источник питания не помещается в костюм ниндзя!
 ninja-research-steal-fail = Никакие новые технологии не были украдены...
 ninja-research-steal-success =
     Вы украли { $count } { $count ->
@@ -11,3 +11,5 @@ ninja-research-steal-success =
        *[other] новых технологий
     } из { $server }.
 ninja-criminal-records-hack-announcement = ОШИБКА: В криминальных записях обнаружена [УДАЛЕНО] ошибка #*;"
+
+ninja-download-fail = В сервере недостаточно данных исследования...

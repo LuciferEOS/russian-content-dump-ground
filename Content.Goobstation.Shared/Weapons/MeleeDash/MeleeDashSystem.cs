@@ -1,13 +1,10 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Weapons.MeleeDash;
+using Content.Shared.ActionBlocker; // Reserve edit: Network input validation
 using Content.Shared.Emoting;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
 using Content.Shared.Standing;
@@ -24,15 +21,18 @@ using Robust.Shared.Player;
 
 namespace Content.Goobstation.Shared.Weapons.MeleeDash;
 
-public sealed class MeleeDashSystem : EntitySystem
+public sealed partial class MeleeDashSystem : EntitySystem
 {
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private UseDelaySystem _useDelay = default!;
+    [Dependency] private Emoting.SharedAnimatedEmotesSystem _emotes = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!; // Reserve edit: Network input validation
 
     private const int DashCollisionLayer = (int) CollisionGroup.MidImpassable;
 
@@ -61,7 +61,7 @@ public sealed class MeleeDashSystem : EntitySystem
         if (!HasComp<MobStateComponent>(args.OtherEntity))
             return;
 
-        if (!TryComp(uid, out HandsComponent? hands) || hands.ActiveHandEntity != comp.Weapon)
+        if (!_hands.IsHolding(ent.Owner, ent.Comp.Weapon))
             return;
 
         comp.HitEntities.Add(args.OtherEntity);
@@ -110,6 +110,15 @@ public sealed class MeleeDashSystem : EntitySystem
 
         var weapon = GetEntity(msg.Weapon);
 
+        // Reserve edit start: Network input validation
+        if (!float.IsFinite(msg.Direction.X) || !float.IsFinite(msg.Direction.Y))
+            return;
+
+        if (!_melee.TryGetWeapon(user, out var heldWeapon, out var melee) || heldWeapon != weapon
+            || !_blocker.CanAttack(user, weapon: (weapon, melee)))
+            return;
+        // Reserve edit end
+
         if (!TryComp(weapon, out MeleeDashComponent? dash) ||
             !TryComp(weapon, out UseDelayComponent? delay) || _useDelay.IsDelayed((weapon, delay)))
             return;
@@ -145,10 +154,7 @@ public sealed class MeleeDashSystem : EntitySystem
         _throwing.TryThrow(user, dir, dash.DashForce, null, 0f, null, false, false, false, false, false);
         _audio.PlayPredicted(dash.DashSound, user, user);
 
-        if (dash.EmoteOnDash == null || !TryComp(user, out Emoting.AnimatedEmotesComponent? emotes))
-            return;
-
-        emotes.Emote = dash.EmoteOnDash;
-        Dirty(user, emotes);
+        if (dash.EmoteOnDash != null)
+            _emotes.SetEmote(user, dash.EmoteOnDash);
     }
 }
